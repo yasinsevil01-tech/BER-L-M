@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beril'e Özel</title>
+  <style>
+    /* GENEL AYARLAR */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    /* GİRİŞ SAYFASI (PAROLA) */
+    #login-page {
+      background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      color: white;
+    }
+
+    /* 3D VE KALIN BAŞLIK */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow:
+        0 1px 0 #ccc, 0 2px 0 #c9c9c9, 0 3px 0 #bbb, 0 4px 0 #b9b9b9,
+        0 5px 0 #aaa, 0 6px 1px rgba(0,0,0,.1), 0 0 5px rgba(0,0,0,.1),
+        0 10px 10px rgba(0,0,0,.2);
+      margin-bottom: 10px;
+    }
+
+    p.subtitle {
+      font-size: 1.4rem;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      outline: none;
+      text-align: center;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      font-weight: bold;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(to right, #ff416c, #ff4b2b);
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(255, 65, 108, 0.4);
+    }
+
+    button:hover { transform: scale(1.1); }
+
+    /* HATA MESAJI STİLİ - RENKLİ VE 3D */
+    #error-message {
+      margin-top: 25px;
+      font-size: 1.3rem;
+      font-weight: 900;
+      min-height: 40px;
+      padding: 0 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+    }
+
+    /* İÇERİK SAYFASI */
+    #content-page {
+      display: none;
+      height: 100vh;
+      overflow-y: auto;
+      background: url('https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1350&q=80');
+      background-attachment: fixed;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .overlay {
+      background: rgba(255, 255, 255, 0.85);
+      margin: 40px auto;
+      padding: 50px;
+      max-width: 750px;
+      border-radius: 30px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+      line-height: 1.9;
+    }
+
+    .rose-text {
+      color: #d63384;
+      font-size: 2.5rem;
+      font-weight: 900;
+      text-align: center;
+      display: block;
+      margin-bottom: 40px;
+      text-shadow: 2px 2px 0px #f8bbd0;
+    }
+
+    .main-note {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2c3e50;
+      white-space: pre-line;
+    }
+
+    .final-message {
+      margin-top: 40px;
+      font-weight: 900;
+      color: #e91e63;
+      text-align: center;
+      font-size: 1.5rem;
+      padding: 20px;
+      border-top: 2px dashed #ffc1e3;
+    }
+
+    /* Küçük kutlama efekti (sesle beraber) */
+    .sparkle {
+      animation: pop 600ms ease-out;
+    }
+    @keyframes pop {
+      0% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-page">
+    <h1>BERİLİME ÖZEL</h1>
+    <p class="subtitle">Buradaki Parolayı Benden Daha İyi Biliyorsun</p>
+    <input type="password" id="passwordInput" placeholder="Parolayı gir..." />
+    <button id="loginBtn" onclick="checkPassword()">Giriş Yap</button>
+    <div id="error-message"></div>
+  </div>
+
+  <div id="content-page">
+    <div class="overlay" id="overlayBox">
+      <span class="rose-text">Gülleri sevdiğini biliyorum bu güller sana</span>
+      <div class="main-note">
+        Bazen düşünüyorum insan bir çift göze bu kadar mı takılır diye sonra seni hatırlıyorum senin gözlerini ve cevabı çok net oluyor evet takılır çünkü senin gözlerin sadece bir bakış değil bildiğin başka bir dünya.
+
+        Senin gözlerine bakınca zaman falan duruyor gibi hissediyorum ne kadar baksam yetmiyor sanki içinde kaybolabileceğim bir yer var ve ben her seferinde biraz daha içine çekiliyorum bazen huzur veriyor bazen kalbimi hızlandırıyor ama her haliyle beni sana bağlıyor.
+
+        Sen farkında değilsin ama gözlerin konuşuyor resmen hiç bir şey demesen bile neler anlatıyorsun bir bilsen bazen içindeki o derinliği hissediyorum öyle bir bakış ki insan bakarken kendini unutuyor.
+
+        Kalabalıkta olsak bile ben sadece seni görüyorum çünkü gözlerine bakınca gerçekten başka hiçbir şey önemli gelmiyor dünya susuyor sanki sadece sen kalıyorsun.
+
+        Ve en garibi şu senin gözlerin bana ev gibi hissettiriyor yani nasıl desem huzuru orada buluyorum kötü olsam bile bir kere baksam her şey düzelecek gibi geliyor.
+
+        Bugün de bizim 1 ayımız aslında kısa gibi duruyor ama benim için çok anlamlı çünkü bu 1 ayda senin gözlerine bakarak geçirdiğim her an benim için ayrı güzel oldu iyi ki o gün hayatıma girdin iyi ki sevgilim oldun.
+
+        Neden gözlerini bu kadar övdüğümü soracak olursan çünkü her gece uyumadan 10 dk önce gözlerine açıp bakıyorum her seferinde daha çok aşık oluyorum.
+
+        Abarttığımı düşünme keşke abartı olsa ama değil senin gözlerin gerçekten insanı kendine aşık edecek kadar güzel hatta bazen diyorum ki biri sadece gözlerine bakarak bile sana aşık olabilir.
+
+        Ben oldum çünkü...
+
+        Ve galiba en kötüsü yani ne biliyor musun ne kadar baksam yetmiyor daha çok bakmak istiyorum daha çok kaybolmak istiyorum ama çıkmak da istemiyorum zaten.
+
+        Kısacası senin gözlerin sadece güzel değil anlatılamaz bir şey benim en çok kaybolmayı sevdiğim yer.
+      </div>
+
+      <div class="final-message" id="finalMsg">
+        **1 ayımız kutlu olsun bitanem seni çok seviyorum gülüm benim hayatım ömrüm o yüzündeki gülüşe var ya her şeye bedel hep mutlu ol güzelliğim**
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let errorIndex = 0;
+
+    // Yanlış şifre girildiğinde sırayla çıkacak mesajlar
+    const errorMessages = [
+      { text: "Maalesef yanlış Berılım, nasıl bilemezsin? 😔", color: "#ff4b2b" },
+      { text: "Beril benden iyi biliyorsun, sadece az düşün güzelim... ❤️", color: "#ff9800" },
+      { text: "Güzelliğim, bir daha dene istersen... ✨", color: "#e91e63" },
+      { text: "Hadi ama, bu kadar kolay olmamalıydı! 🥰", color: "#9c27b0" },
+      { text: "Biraz daha odaklan aşkım, yaklaştın... 🌹", color: "#00bcd4" }
+    ];
+
+    // SESLER (kısa SFX). İstersen kendi MP3/WAV dosyalarınla linkleri değiştir.
+    // Eğer sesler çalmazsa: tarayıcı izinleri / dosya erişimi yüzünden olabilir.
+    const sfx = {
+      correct: new Audio('https://assets.mixkit.co/sfx/preview/mixkit-game-start-99.wav'),
+      baby: new Audio('https://assets.mixkit.co/sfx/preview/mixkit-cute-baby-squeal-1.wav')
+    };
+
+    // Aynı anda üst üste çalmayı engellemek için küçük kontrol
+    function playSound(which) {
+      const a = sfx[which];
+      if (!a) return;
+      try {
+        a.pause();
+        a.currentTime = 0;
+        a.play();
+      } catch (e) {
+        // Sesler tarayıcı engeli yüzünden çalmazsa sessiz geçsin
+      }
+    }
+
+    function celebrate() {
+      const overlayBox = document.getElementById('overlayBox');
+      overlayBox.classList.remove('sparkle');
+      // Reflow (animation reset)
+      void overlayBox.offsetWidth;
+      overlayBox.classList.add('sparkle');
+    }
+
+    function checkPassword() {
+      const password = document.getElementById('passwordInput').value;
+      const correctPassword = "06.04.2026";
+      const errorDiv = document.getElementById('error-message');
+
+      if (password === correctPassword) {
+        // Ses + ufak kutlama
+        playSound('correct');
+        setTimeout(() => {
+          playSound('baby');
+          celebrate();
+        }, 250);
+
+        document.getElementById('login-page').style.display = 'none';
+        document.getElementById('content-page').style.display = 'block';
+        document.body.style.overflow = 'auto';
+      } else {
+        // Mesaj listesinden sırayla seç
+        let currentError = errorMessages[errorIndex];
+        errorDiv.innerHTML = currentError.text;
+        errorDiv.style.color = currentError.color;
+
+        // Bir sonraki hata için index'i artır
+        errorIndex = (errorIndex + 1) % errorMessages.length;
+
+        // Küçük efekt: Yanlış girince hafif titreme
+        errorDiv.style.transform = "scale(1.1)";
+        setTimeout(() => { errorDiv.style.transform = "scale(1)"; }, 200);
+      }
+    }
+
+    document.getElementById('passwordInput').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        checkPassword();
+      }
+    });
+  </script>
+</body>
+</html>
